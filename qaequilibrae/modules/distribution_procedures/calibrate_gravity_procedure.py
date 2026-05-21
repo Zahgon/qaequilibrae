@@ -13,8 +13,3 @@ class CalibrateGravityProcedure(WorkerThread):
         self.report = []
         self.model = None
 
-    def doWork(self):
-        self.gravity.calibrate()
-        self.report = self.gravity.report
-        self.model = self.gravity.model
-        self.signal.emit(["finished"])

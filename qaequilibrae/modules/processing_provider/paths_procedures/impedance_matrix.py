@@ -20,8 +20,6 @@ class ImpedanceMatrix(QAequilibraEProcessingAlgorithm):
             ["skim", "impedance", "matrix"],
         )
 
-    def createInstance(self):
-        return ImpedanceMatrix()
 
     def tr(self, message):
         return trlt("ImpedanceMatrix", message)

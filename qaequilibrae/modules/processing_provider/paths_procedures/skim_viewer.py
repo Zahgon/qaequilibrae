@@ -20,8 +20,6 @@ class SkimViewer(QAequilibraEProcessingAlgorithm):
             ["skim", "view", "visualize"],
         )
 
-    def createInstance(self):
-        return SkimViewer()
 
     def tr(self, message):
         return trlt("SkimViewer", message)

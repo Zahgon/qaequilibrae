@@ -49,20 +49,6 @@ def get_vector_layer_by_name(layer_name):
 
 # Haversine formula here:
 # http://gis.stackexchange.com/questions/44064/how-to-calculate-distances-in-a-point-sequence/56589#56589
-def haversine(lon1, lat1, lon2, lat2):
-    # Calculate the great circle distance between two points
-    # on the earth (specified in decimal degrees)
-
-    # convert decimal degrees to radians
-    lon1, lat1, lon2, lat2 = map(math.radians, [lon1, lat1, lon2, lat2])
-
-    # haversine formula
-    d_lon = lon2 - lon1
-    d_lat = lat2 - lat1
-    a = math.sin(d_lat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(d_lon / 2) ** 2
-    c = 2 * math.asin(math.sqrt(a))
-    meters = 6378137 * c
-    return meters
 
 
 def reporter(message, tabs=0):
@@ -70,10 +56,6 @@ def reporter(message, tabs=0):
     return " " * tabs + t + " - " + str(message)
 
 
-def only_str(str_input):
-    if isinstance(str_input, bytes):
-        return str_input.decode("utf-8")
-    return str_input
 
 
 def polygon_from_radius(point: Point, radius):

@@ -20,8 +20,6 @@ class ExploreTransit(QAequilibraEProcessingAlgorithm):
             ["public transport", "transit", "explore", "view"],
         )
 
-    def createInstance(self):
-        return ExploreTransit()
 
     def tr(self, message):
         return trlt("ExploreTransit", message)

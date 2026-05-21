@@ -20,8 +20,6 @@ class CreateScenarios(QAequilibraEProcessingAlgorithm):
             ["project", "model", "scenarios"],
         )
 
-    def createInstance(self):
-        return CreateScenarios()
 
     def tr(self, message):
         return trlt("CreateScenarios", message)

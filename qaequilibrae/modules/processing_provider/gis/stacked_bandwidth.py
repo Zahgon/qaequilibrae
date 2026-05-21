@@ -20,8 +20,6 @@ class StackedBandwidth(QAequilibraEProcessingAlgorithm):
             ["bandwidth", "visualization", "flow", "map"],
         )
 
-    def createInstance(self):
-        return StackedBandwidth()
 
     def tr(self, message):
         return trlt("StackedBandwidth", message)

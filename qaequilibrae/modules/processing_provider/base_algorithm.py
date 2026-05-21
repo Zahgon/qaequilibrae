@@ -25,36 +25,12 @@ class QAequilibraEProcessingAlgorithm(QgsProcessingAlgorithm):
     def initAlgorithm(self, config=None):
         pass
 
-    def processAlgorithm(self, parameters, context, feedback):
-        if self.menu_action_func is not None:
-            self.menu_action_func()
-        return {}
 
     def name(self):
         return self._name
 
-    def displayName(self):
-        return self._display_name
 
-    def group(self):
-        return self._group
 
-    def groupId(self):
-        return self._group_id
 
-    def shortHelpString(self):
-        return self._help_string
 
-    def createInstance(self):
-        return type(self)(
-            self.menu_action_func,
-            self._name,
-            self._display_name,
-            self._group,
-            self._group_id,
-            self._help_string,
-            self._tags,
-        )
 
-    def tags(self):
-        return self._tags

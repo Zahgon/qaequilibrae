@@ -46,82 +46,9 @@ class NetworkPreparationDialog(QtWidgets.QDialog, FORM_CLASS):
         self.uses_nodes()
         self.set_columns_nodes()
 
-    def run_thread(self):
-        self.worker_thread.signal.connect(self.signal_handler)
-        self.worker_thread.start()
-        self.show()
 
-    def signal_handler(self, val):
-        if val[0] == "start":
-            self.progress_label.setText(val[2])
-            self.progressbar.setValue(0)
-            self.progressbar.setMaximum(val[1])
-        elif val[0] == "update":
-            self.progressbar.setValue(val[1])
-        elif val[0] == "set_text":
-            self.progress_label.setText(val[1])
-            self.progressbar.reset()
-        elif val[0] == "finished":
-            self.job_finished_from_thread()
 
-    def set_columns_nodes(self):
-        self.cbb_node_fields.clear()
-        if self.cbb_node_layer.currentIndex() >= 0:
-            layer = get_vector_layer_by_name(self.cbb_node_layer.currentText())
-            self.cbb_node_fields.setLayer(layer)
 
-    def uses_nodes(self):
-        for_creating_nodes = [self.OutNodes, self.label_9, self.np_node_start, self.label_3]
-        for_using_existing_nodes = [self.cbb_node_layer, self.cbb_node_fields, self.label_2, self.label_4]
 
-        if self.radioUseNodes.isChecked():
-            for i in for_creating_nodes:
-                i.setVisible(False)
-            for i in for_using_existing_nodes:
-                i.setVisible(True)
-        else:
-            for i in for_creating_nodes:
-                i.setVisible(True)
-            for i in for_using_existing_nodes:
-                i.setVisible(False)
 
-            self.np_node_start.setEnabled(True)
 
-    def job_finished_from_thread(self):
-        if self.worker_thread.error is not None:
-            self.qgis_project.iface_error_message(self.worker_thread.error, self.tr("Node layer error:"))
-        else:
-            QgsProject.instance().addMapLayer(self.worker_thread.new_line_layer)
-            if self.worker_thread.new_node_layer:
-                QgsProject.instance().addMapLayer(self.worker_thread.new_node_layer)
-        self.exit_procedure()
-        if self.worker_thread.report:
-            dlg2 = ReportDialog(self.qgis_project.iface, self.worker_thread.report)
-            dlg2.show()
-            dlg2.exec_()
-
-    def run(self):
-        if self.radioUseNodes.isChecked():
-            self.pushOK.setEnabled(False)
-            self.worker_thread = NetworkPreparationProcedure(
-                qgis.utils.iface.mainWindow(),
-                self.cbb_line_layer.currentText(),
-                self.OutLinks.text(),
-                self.cbb_node_layer.currentText(),
-                self.cbb_node_fields.currentText(),
-            )
-            self.run_thread()
-
-        else:
-            self.pushOK.setEnabled(False)
-            self.worker_thread = NetworkPreparationProcedure(
-                qgis.utils.iface.mainWindow(),
-                self.cbb_line_layer.currentText(),
-                self.OutLinks.text(),
-                new_node_layer=self.OutNodes.text(),
-                node_start=int(self.np_node_start.text()),
-            )
-            self.run_thread()
-
-    def exit_procedure(self):
-        self.close()

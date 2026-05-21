@@ -20,8 +20,6 @@ class ImportMatrix(QAequilibraEProcessingAlgorithm):
             ["import", "matrix", "omx", "matrices"],
         )
 
-    def createInstance(self):
-        return ImportMatrix()
 
     def tr(self, message):
         return trlt("ImportMatrix", message)

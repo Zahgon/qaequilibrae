@@ -20,8 +20,6 @@ class DesireLines(QAequilibraEProcessingAlgorithm):
             ["line", "desire", "delaunay"],
         )
 
-    def createInstance(self):
-        return DesireLines()
 
     def tr(self, message):
         return trlt("DesireLines", message)

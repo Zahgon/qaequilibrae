@@ -11,25 +11,8 @@ class PointTool(QgsMapTool):
         QgsMapTool.__init__(self, canvas)
         self.canvas = canvas
 
-    def canvasPressEvent(self, event):
-        x = event.pos().x()
-        y = event.pos().y()
 
-        _ = self.canvas.getCoordinateTransform().toMapCoordinates(x, y)
 
-    def canvasMoveEvent(self, event):
-        x = event.pos().x()
-        y = event.pos().y()
-
-        _ = self.canvas.getCoordinateTransform().toMapCoordinates(x, y)
-
-    def canvasReleaseEvent(self, event):
-        # Get the click
-        x = event.pos().x()
-        y = event.pos().y()
-
-        self.point = self.canvas.getCoordinateTransform().toMapCoordinates(x, y)
-        self.signal.emit(1)
 
     def activate(self):
         pass
@@ -37,11 +20,5 @@ class PointTool(QgsMapTool):
     def deactivate(self):
         pass
 
-    def isZoomTool(self):
-        return False
 
-    def isTransient(self):
-        return False
 
-    def isEditTool(self):
-        return True

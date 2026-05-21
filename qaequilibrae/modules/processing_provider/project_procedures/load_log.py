@@ -20,8 +20,6 @@ class LoadProjectLogFile(QAequilibraEProcessingAlgorithm):
             ["load", "project", "logfile", "log"],
         )
 
-    def createInstance(self):
-        return LoadProjectLogFile()
 
     def tr(self, message):
         return trlt("LoadProjectLogFile", message)

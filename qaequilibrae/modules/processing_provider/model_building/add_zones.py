@@ -19,8 +19,6 @@ class AddZones(QAequilibraEProcessingAlgorithm):
             ["add", "project", "zones", "zoning"],
         )
 
-    def createInstance(self):
-        return AddZones()
 
     def tr(self, message):
         return trlt("AddZones", message)

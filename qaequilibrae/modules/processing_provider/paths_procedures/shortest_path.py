@@ -20,8 +20,6 @@ class ShortestPath(QAequilibraEProcessingAlgorithm):
             ["shortest", "path"],
         )
 
-    def createInstance(self):
-        return ShortestPath()
 
     def tr(self, message):
         return trlt("ShortestPath", message)

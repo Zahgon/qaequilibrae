@@ -20,8 +20,6 @@ class ScenarioComparison(QAequilibraEProcessingAlgorithm):
             ["scenario", "comparison", "compare"],
         )
 
-    def createInstance(self):
-        return ScenarioComparison()
 
     def tr(self, message):
         return trlt("ScenarioComparison", message)

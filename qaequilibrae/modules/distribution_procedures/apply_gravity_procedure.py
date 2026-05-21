@@ -13,8 +13,3 @@ class ApplyGravityProcedure(WorkerThread):
         self.output = None
         self.report = []
 
-    def doWork(self):
-        self.gravity.apply()
-        self.output = self.gravity.output
-        self.report = self.gravity.report
-        self.signal.emit(["finished"])

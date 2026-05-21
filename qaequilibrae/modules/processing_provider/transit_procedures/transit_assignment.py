@@ -20,8 +20,6 @@ class TransitAssignment(QAequilibraEProcessingAlgorithm):
             ["public transport", "transit", "assignment", "skimming", "skim"],
         )
 
-    def createInstance(self):
-        return TransitAssignment()
 
     def tr(self, message):
         return trlt("TransitAssignment", message)

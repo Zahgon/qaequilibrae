@@ -20,8 +20,6 @@ class ProjectFromLayer(QAequilibraEProcessingAlgorithm):
             ["layer", "project", "create"],
         )
 
-    def createInstance(self):
-        return ProjectFromLayer()
 
     def tr(self, message):
         return trlt("ProjectFromLayer", message)

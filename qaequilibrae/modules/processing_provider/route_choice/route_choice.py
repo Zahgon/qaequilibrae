@@ -20,8 +20,6 @@ class RouteChoice(QAequilibraEProcessingAlgorithm):
             ["route", "choice", "route choice"],
         )
 
-    def createInstance(self):
-        return RouteChoice()
 
     def tr(self, message):
         return trlt("RouteChoice", message)

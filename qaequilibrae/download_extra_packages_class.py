@@ -134,22 +134,6 @@ class DownloadAll:
         print(python_exe)
         return python_exe
 
-    def adapt_aeq_version(self):
-        import numpy as np
-
-        if int(np.__version__.split(".")[1]) >= 22:
-            Path(self.file).unlink(missing_ok=True)
-            shutil.copyfile(self._file, self.file)
-            return
-
-        with open(self._file, "r") as fl:
-            cts = [c.rstrip() for c in fl.readlines()]
-
-        with open(self.file, "w") as fl:
-            for c in cts:
-                if "aequilibrae" in c:
-                    c = c + ".dev0"
-                fl.write(f"{c}\n")
 
     def clean_packages(self, target_folder):
 
@@ -164,16 +148,6 @@ class DownloadAll:
                             level=Qgis.MessageLevel.Info,
                         )
 
-    def retry_pkg_install(self):
-        existing_files = list(os.walk(self.target_folder))[0]
-        for packages in existing_files[1]:
-            shutil.rmtree(self.target_folder / packages)
-
-        for file in existing_files[2]:
-            if file == "__init__.py":
-                continue
-            (self.target_folder / file).unlink()
-        self.install()
 
 
 if __name__ == "__main__":

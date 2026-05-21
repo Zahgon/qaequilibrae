@@ -19,8 +19,6 @@ class PrepareNetwork(QAequilibraEProcessingAlgorithm):
             ["preparation", "network"],
         )
 
-    def createInstance(self):
-        return PrepareNetwork()
 
     def tr(self, message):
         return trlt("PrepareNetwork", message)

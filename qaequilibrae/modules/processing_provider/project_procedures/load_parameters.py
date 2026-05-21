@@ -20,8 +20,6 @@ class LoadProjectParameters(QAequilibraEProcessingAlgorithm):
             ["load", "project", "parameters"],
         )
 
-    def createInstance(self):
-        return LoadProjectParameters()
 
     def tr(self, message):
         return trlt("LoadProjectParameters", message)

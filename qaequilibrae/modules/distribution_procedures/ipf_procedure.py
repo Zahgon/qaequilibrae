@@ -13,8 +13,3 @@ class IpfProcedure(WorkerThread):
         self.output = None
         self.report = []
 
-    def doWork(self):
-        self.ipf.fit()
-        self.report = self.ipf.report
-        self.output = self.ipf.output
-        self.signal.emit(["finished"])

@@ -19,8 +19,6 @@ class AddConnectors(QAequilibraEProcessingAlgorithm):
             ["centroid", "connector", "network"],
         )
 
-    def createInstance(self):
-        return AddConnectors()
 
     def tr(self, message):
         return trlt("AddConnectors", message)

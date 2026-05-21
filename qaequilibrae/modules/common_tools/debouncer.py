@@ -17,12 +17,7 @@ class Debouncer:
         self._pending_args = args
         self.timer.start(self.delay_ms)
 
-    def _on_timeout(self):
-        if self._pending_args is not None and self.callback is not None:
-            self.callback(*self._pending_args)
-            self._pending_args = None
 
     def cancel(self):
         """Cancel pending action"""
-        self.timer.stop()
-        self._pending_args = None
+        pass

@@ -14,22 +14,3 @@ class AddZonesProcedure(WorkerThread):
         self.field_corresp = field_correspondence
         self.add_centroids = add_centroids
 
-    def doWork(self):
-        features = list(self.lyr.selectedFeatures()) if self.select_only else list(self.lyr.getFeatures())
-
-        self.signal.emit(["start", len(features), self.tr("Importing zones")])
-
-        idx_id = self.field_corresp["zone_id"]
-        zoning = self.project.zoning
-        for i, feat in enumerate(features):
-            zone = zoning.new(feat.attributes()[idx_id])
-            zone.geometry = shapely.wkb.loads(feat.geometry().asWkb().data())
-            for field, idx in self.field_corresp.items():
-                if idx == idx_id:
-                    continue
-                zone.__dict__[field] = feat.attributes()[idx]
-            zone.save()
-            if self.add_centroids:
-                zone.add_centroid(None)
-            self.signal.emit(["update", i + 1, f"Num. zones: {i}"])
-        self.signal.emit(["finished"])

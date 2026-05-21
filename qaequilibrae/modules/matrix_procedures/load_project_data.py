@@ -19,47 +19,7 @@ class LoadProjectDataDialog(BaseDialog):
             from_project=from_project,
         )
 
-    def _base_ui_setup(self, **kwargs):
-        self.data_to_show = None
-        self.error = None
-        self.from_proj = kwargs.get("from_project")
-        self.project = self.qgis_project.project if self.from_proj else None
 
-        if self.from_proj:
-            self.matrices: pd.DataFrame = None
-            self.matrices_model: PandasModel = None
-
-            self.results: pd.DataFrame = None
-            self.results_model: PandasModel = None
-
-            for table in [self.list_matrices, self.list_results]:
-                table.setSelectionBehavior(QAbstractItemView.SelectRows)
-                table.setSelectionMode(QAbstractItemView.SingleSelection)
-
-            self.load_matrices()
-            self.load_results()
-
-            self.but_update_matrices.clicked.connect(self.update_matrix_table)
-            self.but_load_Results.clicked.connect(self.load_result_table)
-            self.but_load_matrix.clicked.connect(self.display_matrix)
-        else:
-            QTabWidget.removeTab(self.tabs, 1)
-            QTabWidget.removeTab(self.tabs, 0)
-
-        self.but_load_data.clicked.connect(self.display_external_data)
-
-    def display_matrix(self):
-        idx = [x.row() for x in list(self.list_matrices.selectionModel().selectedRows())]
-        if not idx:
-            return
-        if self.matrices["WARNINGS"][idx[0]] != "":
-            return
-
-        file_path = self.project.project_base_path / "matrices" / self.matrices["file_name"][idx[0]]
-
-        dlg2 = DisplayAequilibraEFormatsDialog(self.qgis_project, file_path)
-        dlg2.show()
-        dlg2.exec_()
 
     def load_matrices(self):
         self.matrices = list_matrices(self.project)
@@ -67,19 +27,7 @@ class LoadProjectDataDialog(BaseDialog):
         self.matrices_model = PandasModel(self.matrices)
         self.list_matrices.setModel(self.matrices_model)
 
-    def update_matrix_table(self):
-        matrices = self.project.matrices
-        matrices.update_database()
-        with self.project.db_connection as conn:
-            qry = """UPDATE matrices SET name = substr(file_name, 1, length(file_name)-4) WHERE name like "b''%";"""
-            conn.execute(qry)
-        self.load_matrices()
 
-    def load_results(self):
-        self.results = list_results(self.project)
-
-        self.results_model = PandasModel(self.results)
-        self.list_results.setModel(self.results_model)
 
     def load_result_table(self):
         idx = [x.row() for x in list(self.list_results.selectionModel().selectedRows())]
@@ -112,15 +60,5 @@ class LoadProjectDataDialog(BaseDialog):
             lien.setPrefix(f"{table_name}_")
             self.link_layer.addJoin(lien)
 
-    def display_external_data(self):
-        dlg2 = DisplayAequilibraEFormatsDialog(self.qgis_project)
-        dlg2.show()
-        dlg2.exec_()
 
-    def exit_with_error(self):
-        self.qgis_project.iface_error_message(self.error)
-        self.close()
 
-    def exit_procedure(self):
-        self.show()
-        self.close()

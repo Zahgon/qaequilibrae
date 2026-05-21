@@ -20,8 +20,6 @@ class RunTSP(QAequilibraEProcessingAlgorithm):
             ["optimization", "tsp", "routing", "problem"],
         )
 
-    def createInstance(self):
-        return RunTSP()
 
     def tr(self, message):
         return trlt("RunTSP", message)

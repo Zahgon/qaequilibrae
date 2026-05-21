@@ -27,47 +27,6 @@ class NumpyModel(QtCore.QAbstractTableModel):
             self.empties = np.iinfo(aeq_matrix.dtype).min
             self.decimals = 0
 
-    def rowCount(self, parent=None):
-        if self._array.matrix_view is None:
-            return 0
-        else:
-            return self._array.matrix_view.shape[0]
 
-    def columnCount(self, parent=None):
-        if self._array.matrix_view is None:
-            return 0
-        else:
-            return self._array.matrix_view.shape[1]
 
-    def data(self, index, role=QtCore.Qt.DisplayRole):
-        if index.isValid():
-            if role == QtCore.Qt.DisplayRole:
-                row = index.row()
-                col = index.column()
 
-                separator = ""
-                if self.separator:
-                    separator = ","
-
-                if np.issubdtype(self._array.dtype, np.integer):
-                    if self._array.matrix_view[row, col] == self.empties:
-                        return ""
-                    else:
-                        return ("{:" + separator + "." + str(self.decimals) + "f}").format(
-                            self._array.matrix_view[row, col]
-                        )
-                else:
-                    if np.isnan(self._array.matrix_view[row, col]):
-                        return ""
-                    else:
-                        return ("{:" + separator + "." + str(self.decimals) + "f}").format(
-                            self._array.matrix_view[row, col]
-                        )
-
-    def headerData(self, col, orientation, role=QtCore.Qt.DisplayRole):
-        if role == QtCore.Qt.DisplayRole and orientation == QtCore.Qt.Horizontal:
-            return self.headerData[col]
-        if role == QtCore.Qt.DisplayRole and orientation != QtCore.Qt.Horizontal:
-            return self.row_headers_data[col]
-
-        return QtCore.QAbstractTableModel.headerData(self, col, orientation, role)

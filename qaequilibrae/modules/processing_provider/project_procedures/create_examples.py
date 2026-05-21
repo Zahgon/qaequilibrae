@@ -20,8 +20,6 @@ class CreateExamples(QAequilibraEProcessingAlgorithm):
             ["create", "example", "project"],
         )
 
-    def createInstance(self):
-        return CreateExamples()
 
     def tr(self, message):
         return trlt("CreateExamples", message)

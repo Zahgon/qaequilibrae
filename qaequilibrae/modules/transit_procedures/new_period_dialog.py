@@ -22,12 +22,4 @@ class NewPeriodDialog(QtWidgets.QDialog, FORM_CLASS):
             qgis_project.allow_change_scenario()
             raise e
 
-    def exit_procedure(self):
-        self.start_time = self.__time_converter(self.time_start.time())
-        self.end_time = self.__time_converter(self.time_end.time())
-        self.description = self.ln_period_desc.text()
-        self.close()
 
-    def __time_converter(self, time):
-        seconds = time.hour() * 3_600 + time.minute() * 60 + time.second()
-        return seconds

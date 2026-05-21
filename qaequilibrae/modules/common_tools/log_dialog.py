@@ -48,23 +48,5 @@ class LogDialog(QtWidgets.QDialog, FORM_CLASS):
             raise e
 
     # Load the current parameters onto the GUI
-    def load_data(self):
-        if not os.path.isfile(self.logfile):
-            return
-        with open(self.logfile, "r") as log:
-            logdata = log.readlines()
-        self.text_box.setText("".join(logdata))
 
-    def save_to_disk(self):
-        options = QtWidgets.QFileDialog.Options()
-        file_path, _ = QtWidgets.QFileDialog.getSaveFileName(
-            self, self.tr("Save logfile"), "", "logfile (*.log)", options=options
-        )
-        if file_path:
-            with open(file_path, "w") as log:
-                log.writelines(self.text_box.text())
 
-        self.exit_procedure()
-
-    def exit_procedure(self):
-        self.close()

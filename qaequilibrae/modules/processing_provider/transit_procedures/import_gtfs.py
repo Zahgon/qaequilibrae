@@ -20,8 +20,6 @@ class ImportGTFS(QAequilibraEProcessingAlgorithm):
             ["public transport", "import", "GTFS", "transit"],
         )
 
-    def createInstance(self):
-        return ImportGTFS()
 
     def tr(self, message):
         return trlt("ImportGTFS", message)

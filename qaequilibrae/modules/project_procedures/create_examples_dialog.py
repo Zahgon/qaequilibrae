@@ -59,18 +59,4 @@ class CreateExampleDialog(QtWidgets.QDialog, FORM_CLASS):
         self.setLayout(self._run_layout)
         self.resize(250, 170)
 
-    def choose_output(self):
-        self.place = self.cb_models.currentText()
 
-        new_name = QFileDialog.getExistingDirectory(QWidget(), "Parent folder", standard_path())
-        if new_name is not None and len(new_name) > 0:
-            new_folder = f"example_{self.place}"
-            counter = 1
-            while isdir(join(new_name, new_folder)):
-                new_folder = f"example_{self.place}_{counter}"
-                counter += 1
-            self.output_path.setText(join(new_name, new_folder))
-
-    def run(self):
-        create_example(self.output_path.text(), self.place)
-        self.close()

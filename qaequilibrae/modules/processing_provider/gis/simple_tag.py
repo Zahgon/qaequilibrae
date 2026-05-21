@@ -20,8 +20,6 @@ class SimpleTag(QAequilibraEProcessingAlgorithm):
             ["tag"],
         )
 
-    def createInstance(self):
-        return SimpleTag()
 
     def tr(self, message):
         return trlt("SimpleTag", message)

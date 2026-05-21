@@ -20,8 +20,6 @@ class TrafficAssignment(QAequilibraEProcessingAlgorithm):
             ["traffic", "assignment"],
         )
 
-    def createInstance(self):
-        return TrafficAssignment()
 
     def tr(self, message):
         return trlt("TrafficAssignment", message)

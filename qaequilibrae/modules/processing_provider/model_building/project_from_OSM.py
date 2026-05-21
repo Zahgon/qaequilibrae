@@ -20,8 +20,6 @@ class ProjectFromOSM(QAequilibraEProcessingAlgorithm):
             ["OSM", "openstreetmap", "create", "project"],
         )
 
-    def createInstance(self):
-        return ProjectFromOSM()
 
     def tr(self, message):
         return trlt("ProjectFromOSM", message)

@@ -198,125 +198,17 @@ class AequilibraEMenu:
 
         return get_logger()
 
-    def configure_scenario(self):
-        if self.cob_scenarios.currentIndex() < 0:
-            return
 
-        if self.available_scenarios:
-            name = self.available_scenarios[self.cob_scenarios.currentIndex()]
-            self.project.use_scenario(name)
-            self.message_log(self.tr("Changed active scenario: {}").format(name))
 
-            # Change layers
-            tab_count = self.projectManager.count()
-            for i in range(tab_count):
-                self.projectManager.removeTab(i)
-            self.update_project_layers()
 
-    def add_menu_action(self, main_menu: str, text: str, function, submenu=None):
-        if main_menu == "AequilibraE":
-            action = QToolButton()
-            action.setText(text)
-            action.clicked.connect(function)
-        else:
-            action = QAction(text, self.manager)
-            action.triggered.connect(function)
-        if submenu is None:
-            self.menuActions[main_menu].append(action)
-        else:
-            self.menuActions[main_menu][submenu].append(action)
 
-    def build_menu(self):
-        for menu, actions in self.menuActions.items():
-            if menu == "AequilibraE":
-                for action in actions:
-                    self.toolbar.addWidget(action)
-                continue
-            itemMenu = QMenu()
-            self.set_font(itemMenu)
-            if isinstance(actions, dict):
-                for submenu, mini_actions in actions.items():
-                    new_sub_menu = itemMenu.addMenu(submenu)
-                    self.set_font(new_sub_menu)
-                    for mini_action in mini_actions:
-                        new_sub_menu.addAction(mini_action)
-            else:
-                for action in actions:
-                    itemMenu.addAction(action)
-            itemButton = QToolButton()
-            itemButton.setText(menu)
-            itemButton.setPopupMode(2)
-            itemButton.setMenu(itemMenu)
 
-            self.toolbar.addWidget(itemButton)
 
-    def run_help(self):
-        url = "http://www.aequilibrae.com/latest/qgis/index.html"
-        if sys.platform == "darwin":  # in case of OS X
-            subprocess.Popen(["open", url])
-        else:
-            webbrowser.open_new_tab(url)
 
-    def initProcessing(self):
-        self.provider = Provider()
-        QgsApplication.processingRegistry().addProvider(self.provider)
 
-    def initGui(self):
-        self.initProcessing()
 
-    def unload(self):
-        if self.provider in QgsApplication.processingRegistry().providers():
-            QgsApplication.processingRegistry().removeProvider(self.provider)
 
-    def removes_temporary_files(self):
-        # Removes all the temporary files from previous uses
-        p = tempfile.gettempdir() + "/aequilibrae_*"
-        for f in glob.glob(p):
-            try:
-                unlink(f)
-            except Exception as e:
-                self.logger.error(e.args)
-                pass
 
-    def run_close_project(self):
-        if not self.project:
-            return
-        self.remove_aequilibrae_layers()
-        self.project.use_scenario("root")
-        pth = str(self.project.project_base_path)
-        self.project.close()
-        self.cob_scenarios.clear()
-        self.projectManager.clear()
-        self.project = None
-        self.available_scenarios = []
-        self.matrices.clear()
-        self.layers.clear()
-        self.message_log(self.tr("Closed project on: {}").format(pth))
-
-    def layerRemoved(self, layer):
-        layers_to_re_create = [key for key, val in self.layers.items() if val[1] == layer]
-
-        # Clears the pool of layers
-        self.layers = {key: val for key, val in self.layers.items() if val[1] != layer}
-
-        # Re-creates in memory only the layer that was destroyed
-        for layer_name in layers_to_re_create:
-            self.create_layer_by_name(layer_name)
-
-    def load_geo_layer(self):
-        sel = self.geo_layers_table.selectedItems()
-        lyr = [s.text() for s in sel][0]
-        self.load_layer_by_name(lyr)
-
-    def load_layer_by_name(self, layer_name: str):
-        if self.project is None:
-            return
-        if layer_name.lower() not in self.layers:
-            print("Layer was not found, which is weird")
-            self.create_layer_by_name(layer_name)
-        layer = self.layers[layer_name.lower()][0]
-        QgsProject.instance().addMapLayer(layer)
-        qgis.utils.iface.mapCanvas().refresh()
 
     def create_layer_by_name(self, layer_name: str):
         layer = self.create_loose_layer(layer_name)
@@ -347,101 +239,25 @@ class AequilibraEMenu:
     def message_no_gtfs_feed(self):
         self.iface_error_message(text=self.tr("You need to import a GTFS feed"))
 
-    def set_font(self, obj):
-        f = obj.font()
-        f.setPointSize(11)
-        obj.setFont(f)
 
     def tr(self, text):
         return QCoreApplication.translate("AequilibraEMenu", text)
 
     def reload_project(self):
         """Opens AequilibraE project when opening a QGIS project containing an AequilibraE model."""
-        from qaequilibrae.modules.menu_actions.load_project_action import _run_load_project_from_path
-
-        # Check if QGIS project contains an AequilibraE model
-        path = QgsProject.instance().customVariables()
-        if "aequilibrae_path" in path:
-            # Open AequilibraE project
-            _run_load_project_from_path(self, path["aequilibrae_path"])
-
-            # Go back to last scenario
-            if "aeq_scenario" in path:
-                self.cob_scenarios.setCurrentText(path["aeq_scenario"])
-                self.project.use_scenario(path["aeq_scenario"])
-        else:
-            return
-
-        # Check if the layers in the project have the same database path as the aequilibrae project layers.
-        # if so, we replace the path in self.layers
-        for lyr in QgsProject.instance().mapLayers().values():
-            if "sqlite" not in lyr.source():
-                continue
-            self.layers[str(lyr.name()).lower()] = [lyr, lyr.id()]
+        pass
 
     def remove_aequilibrae_layers(self):
         """Removes layers connected to current aequilibrae project from active layers if the
         active project is closed.
         """
-        aequilibrae_databases = ["project_database", "public_transport", "results_database"]
+        pass
 
-        for layer in QgsProject.instance().mapLayers().values():
-            dbpath = layer.source().split("dbname='")[-1].split("' table")[0]
-            dbpath = Path(dbpath).stem
-            if dbpath in aequilibrae_databases:
-                QgsProject.instance().removeMapLayer(layer)
 
-        qgis.utils.iface.mapCanvas().refresh()
-
-    def _project_base_path(self):
-        if "/scenarios/" in str(self.project.project_base_path):
-            return self.project.project_base_path.parent.parent
-        return self.project.project_base_path
-
-    def _project_layers_database(self):
-        return str(self._project_base_path() / "qgis_layers.sqlite")
 
     def save_in_project(self):
         """Saves temporary layers to the project using QGIS saving buttons."""
-        if not self.project:
-            return
-
-        variables = QgsProject.instance().customVariables()
-
-        if "aequilibrae_path" not in variables:
-            QgsExpressionContextUtils.setProjectVariable(
-                QgsProject.instance(), "aequilibrae_path", str(self._project_base_path())
-            )
-        # Create project variable 'aeq_scenario' to store scenario info
-        QgsExpressionContextUtils.setProjectVariable(
-            QgsProject.instance(), "aeq_scenario", self.cob_scenarios.currentText()
-        )
-
-        file_exists = True if isfile(self._project_layers_database()) else False
-
-        for layer in QgsProject.instance().mapLayers().values():
-            if layer.isTemporary():
-                layer_name = layer.name() + f"_{uuid4().hex}"
-                options = QgsVectorFileWriter.SaveVectorOptions()
-                options.driverName = "SQLite"
-                options.layerName = layer_name
-                if file_exists:
-                    options.actionOnExistingFile = QgsVectorFileWriter.CreateOrOverwriteLayer
-
-                transform_context = QgsProject.instance().transformContext()
-
-                error = QgsVectorFileWriter.writeAsVectorFormatV3(
-                    layer, self._project_layers_database(), transform_context, options
-                )
-
-                if error[0] == QgsVectorFileWriter.NoError:
-                    layer.setDataSource(
-                        self._project_layers_database() + f"|layername={layer_name}", layer.name(), "ogr"
-                    )
-
-                file_exists = True
-
-        QgsProject.instance().write()
+        pass
 
     def update_project_layers(self):
         with self.project.db_connection_spatial as conn:
@@ -492,7 +308,7 @@ class AequilibraEMenu:
 
     def iface_info_message(self, text: str = None, title: str = "Info"):
         """Standardizes QAequilibraE info messages display"""
-        self.iface.messageBar().pushMessage(title, text, Qgis.MessageLevel.Info, -1)
+        pass
 
     def iface_warning_message(self, text: str = None, title: str = "Warning"):
         """Standardizes QAequilibraE warning messages display"""
@@ -500,7 +316,7 @@ class AequilibraEMenu:
 
     def iface_success_message(self, text: str = None, title: str = "Success"):
         """Standardizes QAequilibraE warning messages display"""
-        self.iface.messageBar().pushMessage(title, text, Qgis.MessageLevel.Success, -1)
+        pass
 
     def allow_change_scenario(self):
         """
@@ -511,10 +327,7 @@ class AequilibraEMenu:
 
         See: https://doc.qt.io/qt-6/qdialog.html#finished
         """
-        self.dialog_depth -= 1
-        if self.dialog_depth <= 0:
-            self.cob_scenarios.setEnabled(True)
-            self.dialog_depth = 0
+        pass
 
     def block_change_scenario(self):
         """
@@ -522,5 +335,4 @@ class AequilibraEMenu:
 
         This function is used when initializating classes with dialogs.
         """
-        self.cob_scenarios.setEnabled(False)
-        self.dialog_depth += 1
+        pass

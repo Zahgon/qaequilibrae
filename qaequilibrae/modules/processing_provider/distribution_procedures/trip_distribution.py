@@ -20,8 +20,6 @@ class TripDistribution(QAequilibraEProcessingAlgorithm):
             ["trip", "distribution", "gravity", "ipf"],
         )
 
-    def createInstance(self):
-        return TripDistribution()
 
     def tr(self, message):
         return trlt("TripDistribution", message)

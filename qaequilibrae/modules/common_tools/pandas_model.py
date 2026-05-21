@@ -19,19 +19,6 @@ class PandasModel(QAbstractTableModel):
         QAbstractTableModel.__init__(self, parent)
         self._data = data
 
-    def rowCount(self, index):
-        return self._data.shape[0]
 
-    def columnCount(self, index):
-        return self._data.shape[1]
 
-    def data(self, index, role):
-        if index.isValid():
-            if role == Qt.DisplayRole:
-                return str(self._data.iloc[index.row(), index.column()])
-        return None
 
-    def headerData(self, col, orientation, role):
-        if orientation == Qt.Horizontal and role == Qt.DisplayRole:
-            return str(self._data.columns[col])
-        return None

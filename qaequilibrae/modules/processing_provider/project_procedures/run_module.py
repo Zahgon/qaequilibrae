@@ -20,8 +20,6 @@ class RunProcedures(QAequilibraEProcessingAlgorithm):
             ["run procedures", "procedures"],
         )
 
-    def createInstance(self):
-        return RunProcedures()
 
     def tr(self, message):
         return trlt("RunProcedures", message)

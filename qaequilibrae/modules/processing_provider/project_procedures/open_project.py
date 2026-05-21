@@ -20,8 +20,6 @@ class OpenProject(QAequilibraEProcessingAlgorithm):
             ["open", "project", "open project"],
         )
 
-    def createInstance(self):
-        return OpenProject()
 
     def tr(self, message):
         return trlt("OpenProject", message)

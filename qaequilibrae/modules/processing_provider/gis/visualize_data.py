@@ -20,8 +20,6 @@ class VisualizeData(QAequilibraEProcessingAlgorithm):
             ["viewer", "matrix", "data"],
         )
 
-    def createInstance(self):
-        return VisualizeData()
 
     def tr(self, message):
         return trlt("VisualizeData", message)
